@@ -1,34 +1,44 @@
-# 🧩 ddmitv Morphe Patches
+# ddmitv Morphe Patches
 
-Morphe patches for Android apps I use.
+Personal Morphe patches for Android apps.
 
-### How to use these patches
+## Use in Morphe Manager
 
-Click the button below, or manually add this repo url to Morphe Manager: https://github.com/ddmitv/my-morphe-patches
+Add this repo as a patch source:
 
-<a href="https://morphe.software/add-source?github=ddmitv/my-morphe-patches">
-  <img src=".github/assets/add-to-morphe.svg" alt="Add to Morphe" height="48">
-</a>
+**<https://github.com/ddmitv/my-morphe-patches>**
 
-## 🩹 Patches list
+Or use the deep link: <https://morphe.software/add-source?github=ddmitv/my-morphe-patches>
 
-<!-- PATCHES_START -->
-> **[v1.0.0](https://github.com/ddmitv/my-morphe-patches/releases/tag/v1.0.0)**&nbsp;&nbsp;&middot;&nbsp;&nbsp;`main`&nbsp;&nbsp;&middot;&nbsp;&nbsp;**1 patch** across **1 app**&nbsp;&nbsp;&middot;&nbsp;&nbsp;[Full details](PATCHES.md)
+Morphe Manager reads `patches-bundle.json` from the `main` branch and downloads `patches.mpp`.
 
-| # | App | Patches | Version | Package |
-|---|---|---|---|---|
-| 1 | [**Bustime**](PATCHES.md#bustime-comindiebustime) | 1 | `1.1.6` | [`com.indie.bustime`](https://play.google.com/store/apps/details?id=com.indie.bustime) |
-<!-- PATCHES_END -->
+## Add patches for another app
 
-## 🛠️ Development
+Create a package for each app under:
 
-- Build patches: `./gradlew buildAndroid`
-- Output: `patches/build/libs/patches-*.mpp`
-- Test locally in Morphe Manager by copying the `.mpp` to the device and adding it as a local patch source.
-- Each app has its own package under `patches/src/main/kotlin/app/<appname>/patches/` (with a `shared/` package for app-wide constants and fingerprints).
+```
+patches/src/main/kotlin/app/<appname>/patches/
+```
 
-Releases are created automatically from conventional commits (`feat:`, `fix:`, ...) on the `main` and `dev` branches by the GitHub Actions workflow.
+Current apps:
 
-## 📜 License
+- `app/bustime` — Bustime (`com.indie.bustime`)
 
-ddmitv Morphe Patches are licensed under the [GNU General Public License v3.0](LICENSE)
+## Build and publish a new bundle
+
+```bash
+./update-bundle.sh          # rebuild, or ./update-bundle.sh 1.0.1 to bump the version
+git add .
+git commit -m "update patches"
+git push
+```
+
+The script rebuilds the patches, copies the `.mpp` to the repo root as `patches.mpp`, and updates `patches-bundle.json` with a new timestamp.
+
+## Test locally on phone
+
+Copy `patches.mpp` to the phone and add it in Morphe Manager as a **Local** patch source.
+
+## License
+
+GPLv3
